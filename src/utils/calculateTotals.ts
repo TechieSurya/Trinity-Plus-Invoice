@@ -1,7 +1,7 @@
 import type { LineItem } from '../types/invoiceTypes';
 
-export const calculateLineItemTotal = (quantity: number, unitPrice: number, taxPercent: number) => {
-    const baseTotal = quantity * unitPrice;
+export const calculateLineItemTotal = (quantity: number, unitPrice: number, taxPercent: number, days?: number) => {
+    const baseTotal = quantity * unitPrice * (days || 1);
     const taxAmount = (baseTotal * taxPercent) / 100;
     return baseTotal + taxAmount;
 };
@@ -11,7 +11,7 @@ export const calculateInvoiceTotals = (items: LineItem[], discount: number = 0) 
     let totalTax = 0;
 
     items.forEach(item => {
-        const itemSubtotal = item.quantity * item.unitPrice;
+        const itemSubtotal = item.quantity * item.unitPrice * (item.days || 1);
         const itemTax = (itemSubtotal * item.taxPercent) / 100;
         subtotal += itemSubtotal;
         totalTax += itemTax;
@@ -76,11 +76,22 @@ const convertIndianSystem = (amount: number): string => {
 };
 
 export const amountToWords = (amount: number): string => {
-    if (!amount) return 'Indian Rupee Zero Only';
+    if (!amount) return 'Zero Rupees Only';
 
     try {
-        const words = convertIndianSystem(amount);
-        return `Indian Rupee ${words} Only`;
+        const rupees = Math.floor(amount);
+        const paise = Math.round((amount - rupees) * 100);
+
+        const rupeeWords = convertIndianSystem(rupees);
+        const rupeeLabel = rupees === 1 ? 'Rupee' : 'Rupees';
+
+        if (paise > 0) {
+            const paiseWords = convertIndianSystem(paise);
+            const paiseLabel = paise === 1 ? 'Paise' : 'Paise';
+            return `${rupeeWords} ${rupeeLabel} And ${paiseWords} ${paiseLabel} Only`;
+        }
+
+        return `${rupeeWords} ${rupeeLabel} Only`;
     } catch {
         return 'Value as represented numerically';
     }

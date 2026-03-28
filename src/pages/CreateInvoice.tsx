@@ -15,7 +15,7 @@ const CreateInvoice: React.FC = () => {
             invoiceDate: new Date().toISOString().split('T')[0],
             // ... (rest of defaultValues remains the same)
             items: [
-                { id: '1', name: 'Premium Service', description: 'Professional consulting service', hsnSac: '998311', quantity: 1, unitPrice: 5000, unit: 'Nos', taxPercent: 18, total: 5900 }
+                { id: '1', name: 'Industrial Baking OTG (60L)', description: '', quantity: 1, unitPrice: 164, unit: 'No', days: 52, taxPercent: 0, total: 8528 }
             ],
             discount: 0,
             template: 'classic',
@@ -98,8 +98,8 @@ const CreateInvoice: React.FC = () => {
                         <section className="h-full overflow-hidden rounded-2xl border border-slate-200/60 shadow-sm bg-white relative flex flex-col bg-slate-100 animate-in fade-in slide-in-from-right-10 duration-500">
                             <InvoicePreview
                                 data={watchAllFields as InvoiceData}
-                                onDownloadPDF={() => generatePDF('invoice-canvas', `INV-${watchAllFields.invoiceNumber}`)}
-                                onDownloadPNG={() => generatePNG('invoice-canvas', `INV-${watchAllFields.invoiceNumber}`)}
+                                onDownloadPDF={() => generatePDF('invoice-download-canvas', `INV-${watchAllFields.invoiceNumber}`)}
+                                onDownloadPNG={() => generatePNG('invoice-download-canvas', `INV-${watchAllFields.invoiceNumber}`)}
                                 onPrint={() => printInvoice('invoice-canvas')}
                             />
                         </section>

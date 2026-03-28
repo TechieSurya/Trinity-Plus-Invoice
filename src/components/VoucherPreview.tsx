@@ -62,14 +62,13 @@ const VoucherPreview: React.FC<VoucherPreviewProps> = ({
       orgName = '',
       orgTagline = '',
       orgAddress = '',
-      orgPhone = '',
       orgCell = '',
       orgEmail = '',
       orgWebsite = '',
     } = data || {};
 
     const dataStyle = {
-      color: '#1e3a8a',
+      color: '#000',
       fontSize: '13px',
       fontWeight: 'bold',
     };
@@ -121,10 +120,9 @@ const VoucherPreview: React.FC<VoucherPreviewProps> = ({
               </p>
               <div className="text-[12px] mt-1 whitespace-nowrap text-[#233876]">
                 {orgAddress ||
-                  '329, Katcheri Road, Manapparai, Tiruchirappalli District, Tamil Nadu, India - 621 306.'}
+                  'No.18/1, First Street, Vinayaga Nagar, Karumandapam, Tiruchirappalli, TamilNadu - 620 001.'}
               </div>
               <div className="text-[12px] flex items-center justify-center gap-2 whitespace-nowrap text-[#233876] mt-0.5">
-                {orgPhone && <span>Ph : {orgPhone}</span>}
                 {orgCell && <span>Cell : {orgCell}</span>}
                 {orgEmail && <span>Email : {orgEmail}</span>}
               </div>
@@ -232,31 +230,38 @@ const VoucherPreview: React.FC<VoucherPreviewProps> = ({
               </div>
             </div>
 
-            <div className="flex items-end mb-[14px]">
-              <span className="whitespace-nowrap pb-[2px]">Date</span>
-              <div
-                className="w-[120px] border-b border-[#1e3a8a] border-dotted mx-2 font-bold px-1 text-center pt-[4px] pb-[22px]"
-                style={{ height: '24px', ...dataStyle }}
+            {/* Towards – DOM-rendered dotted underlines (html2canvas compatible) */}
+            <div className="flex items-start">
+              <span
+                className="whitespace-nowrap font-bold text-[13px] text-[#233876]"
+                style={{ lineHeight: '30px' }}
               >
-                {date}
+                Towards
+              </span>
+              {/* Outer wrapper: relative so underline divs can be absolutely positioned */}
+              <div className="flex-1 mx-2 relative" style={{ minHeight: '90px' }}>
+                {/* 3 real border-bottom divs — html2canvas renders these perfectly */}
+                {[0, 1, 2].map(i => (
+                  <div
+                    key={i}
+                    style={{
+                      position: 'absolute',
+                      top: `${i * 30}px`,
+                      left: 0,
+                      right: 0,
+                      height: '30px',
+                      borderBottom: '1px dotted #1e3a8a',
+                    }}
+                  />
+                ))}
+                {/* Text sits on top of the underlines — black for readability */}
+                <div
+                  className="relative font-bold px-1 break-words"
+                  style={{ ...dataStyle, color: '#000', lineHeight: '30px', zIndex: 1 }}
+                >
+                  {towards}
+                </div>
               </div>
-              <span className="whitespace-nowrap pb-[2px] ml-2">Towards</span>
-              <div
-                className="flex-1 border-b border-[#1e3a8a] border-dotted mx-2 font-bold px-1 truncate pt-[4px]"
-                style={{ height: '24px', ...dataStyle }}
-              >
-                {towards}
-              </div>
-            </div>
-
-            {/* Additional filler dot lines */}
-            <div className="flex items-end mb-[14px]">
-              <div className="w-[40px]"></div>
-              <div className="flex-1 border-b border-[#1e3a8a] border-dotted mx-2 h-[14px] relative top-[2px]"></div>
-            </div>
-            <div className="flex items-end">
-              <div className="w-[40px]"></div>
-              <div className="flex-1 border-b border-[#1e3a8a] border-dotted mx-2 h-[14px] relative top-[2px]"></div>
             </div>
           </div>
 
@@ -283,11 +288,12 @@ const VoucherPreview: React.FC<VoucherPreviewProps> = ({
         </div>
 
         {/* Signatures Row */}
-        <div className="h-[80px] flex items-end pb-3 justify-between px-12 w-full text-[13px] text-[#233876]">
-          <div className="w-[120px] text-center">Prepared by</div>
-          <div className="w-[120px] text-center">Approved by</div>
-          <div className="w-[120px] text-center">Passed by</div>
-          <div className="w-[120px] text-center">Signature</div>
+        <div className="h-[100px] flex items-end justify-between px-8 w-full pb-1">
+          {['Prepared by', 'Approved by', 'Passed by', 'Signature'].map(label => (
+            <div key={label} className="w-[130px] text-center">
+              <span className="text-[12px] font-bold text-[#233876]">{label}</span>
+            </div>
+          ))}
         </div>
       </div>
     );

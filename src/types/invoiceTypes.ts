@@ -9,6 +9,7 @@ export interface LineItem {
     description: string;
     hsnSac?: string;
     quantity: number;
+    days?: number;
     unitPrice: number;
     unit?: string;
     taxPercent: number;
